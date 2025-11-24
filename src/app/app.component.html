@@ -1,0 +1,20 @@
+<div class="app-container">
+  <header>
+    <h1>{{ title }}</h1>
+  </header>
+
+  <main>
+    <app-product-form 
+      (productCreated)="onProductCreated($event)">
+    </app-product-form>
+
+    <div *ngIf="products.length > 0" class="total-section">
+      <h3>Total: ${{ getTotalPrice() | number:'1.2-2' }}</h3>
+    </div>
+
+    <app-product-list 
+      [products]="products"
+      (productDeleted)="onProductDeleted($event)">
+    </app-product-list>
+  </main>
+</div>
